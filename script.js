@@ -49,6 +49,63 @@ function createDiceSVG(value){
     </svg>
     `;
 }
+function createSmileSVG(value){
+    const colors = {
+        1: {face: '#FDE68A', stroke: '#F59E0B'},
+        2: {face: '#BFDBFE', stroke: '#3B82F6'},
+        3: {face: '#D1FAE5', stroke: '#10B981'},
+        4: {face: '#FECACA', stroke: '#EF4444'},
+        5: {face: '#FDE68A', stroke: '#F59E0B'},
+        6: {face: '#E9D5FF', stroke: '#7C3AED'},
+    };
+    const c = colors[value] || colors[1];
+
+    let eyes = '';
+    let mouth = '';
+
+    switch(value){
+        case 1:
+            eyes = `<circle cx="-15" cy="-10" r="4" fill="#111"/><circle cx="15" cy="-10" r="4" fill="#111"/>`;
+            mouth = `<path d="M -14 6 Q 0 18 14 6" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+            break;
+        case 2:
+            eyes = `<circle cx="-15" cy="-12" r="4" fill="#111"/><circle cx="15" cy="-12" r="4" fill="#111"/>`;
+            mouth = `<path d="M -18 6 Q -6 26 0 18 Q 6 26 18 6" stroke="#111" stroke-width="2" fill="#FFF"/>`;
+            break;
+        case 3:
+            eyes = `<rect x="-19" y="-14" width="8" height="4" rx="2" fill="#111" transform="translate(19,0) scale(-1,1)"/>` +
+                   `<rect x="11" y="-14" width="8" height="4" rx="2" fill="#111"/>`;
+            mouth = `<path d="M -12 8 Q 0 10 12 8" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+            break;
+        case 4:
+            eyes = `<circle cx="-12" cy="-10" r="4" fill="#111"/><circle cx="12" cy="-10" r="4" fill="#111"/>`;
+            mouth = `<path d="M -14 14 Q 0 2 14 14" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+            break;
+        case 5:
+            eyes = `<path d="M -20 -10 q 6 6 12 0" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>` +
+                   `<circle cx="15" cy="-10" r="4" fill="#111"/>`;
+            mouth = `<path d="M -12 6 Q 0 22 12 6" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+            break;
+        case 6:
+            eyes = `<circle cx="-14" cy="-12" r="4" fill="#111"/><circle cx="14" cy="-12" r="4" fill="#111"/>`;
+            mouth = `<path d="M -18 6 Q -6 34 0 26 Q 6 34 18 6" stroke="#111" stroke-width="2" fill="#FFF"/>`;
+            break;
+        default:
+            eyes = `<circle cx="-15" cy="-10" r="4" fill="#111"/><circle cx="15" cy="-10" r="4" fill="#111"/>`;
+            mouth = `<path d="M -14 6 Q 0 18 14 6" stroke="#111" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+    }
+
+    return `
+    <svg viewBox="0 0 100 100" class="w-full h-full">
+        <rect width="100" height="100" rx="15" ry="15" fill="#333"></rect>
+        <g transform="translate(50,50)">
+            <circle cx="0" cy="0" r="36" fill="${c.face}" stroke="${c.stroke}" stroke-width="2"></circle>
+            ${eyes}
+            ${mouth}
+        </g>
+    </svg>
+    `;
+}
 function addRollToHistory(result){
     if (noHistoryMessage) noHistoryMessage.remove();
     const item = document.createElement("div");
@@ -75,7 +132,7 @@ function rollDice(){
         if (++count >= 10) {
             clearInterval(interval);
             const final = Math.floor(Math.random() * 6) + 1;
-            diceDisplay.innerHTML = createDiceSVG(final);
+            diceDisplay.innerHTML = createSmileSVG(final);
             diceDisplay.classList.remove("animate-shake");
             rollButton.disabled = false;
             addRollToHistory(final)
@@ -87,4 +144,4 @@ function rollDice(){
 
 rollButton.addEventListener("click", rollDice);
 
-diceDisplay.innerHTML = createDiceSVG(1);
+diceDisplay.innerHTML = createSmileSVG(1);
